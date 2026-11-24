@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment — never commit: large, machine-specific, fully reproducible
+.venv/
+
+# Secrets / env files (important once we add AWS creds)
+.env
+
+# Airflow local runtime artifacts
+logs/
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
