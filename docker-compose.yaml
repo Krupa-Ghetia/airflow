@@ -272,5 +272,24 @@ services:
       airflow-init:
         condition: service_completed_successfully
 
+  warehouse-postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: quevarx
+      POSTGRES_PASSWORD: ${WAREHOUSE_POSTGRES_PASSWORD:-quevarx}
+      POSTGRES_DB: quevarx
+    volumes:
+      - warehouse-db-volume:/var/lib/postgresql/data
+      - ./warehouse-init:/docker-entrypoint-initdb.d
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "quevarx"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
 volumes:
   postgres-db-volume:
+  warehouse-db-volume:
