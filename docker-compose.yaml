@@ -1,3 +1,60 @@
+x-fab-custom-roles: &fab-custom-roles >-
+  {
+    "DataEngineering": [
+      {"action": "can_read",    "resource": "DAGs"},
+      {"action": "can_edit",    "resource": "DAGs"},
+      {"action": "menu_access", "resource": "DAGs"},
+      {"action": "can_read",    "resource": "DAG Runs"},
+      {"action": "can_create",  "resource": "DAG Runs"},
+      {"action": "can_edit",    "resource": "DAG Runs"},
+      {"action": "can_delete",  "resource": "DAG Runs"},
+      {"action": "can_read",    "resource": "Task Instances"},
+      {"action": "can_create",  "resource": "Task Instances"},
+      {"action": "can_edit",    "resource": "Task Instances"},
+      {"action": "can_delete",  "resource": "Task Instances"},
+      {"action": "can_read",    "resource": "Task Logs"},
+      {"action": "can_read",    "resource": "XComs"},
+      {"action": "can_read",    "resource": "Connections"},
+      {"action": "can_create",  "resource": "Connections"},
+      {"action": "can_edit",    "resource": "Connections"},
+      {"action": "can_delete",  "resource": "Connections"},
+      {"action": "menu_access", "resource": "Connections"},
+      {"action": "can_read",    "resource": "Variables"},
+      {"action": "can_create",  "resource": "Variables"},
+      {"action": "can_edit",    "resource": "Variables"},
+      {"action": "can_delete",  "resource": "Variables"},
+      {"action": "menu_access", "resource": "Variables"},
+      {"action": "can_read",    "resource": "Pools"},
+      {"action": "can_read",    "resource": "Website"}
+    ],
+    "QuantRisk": [
+      {"action": "can_read",    "resource": "DAGs"},
+      {"action": "can_edit",    "resource": "DAGs"},
+      {"action": "menu_access", "resource": "DAGs"},
+      {"action": "can_read",    "resource": "DAG Runs"},
+      {"action": "can_create",  "resource": "DAG Runs"},
+      {"action": "can_edit",    "resource": "DAG Runs"},
+      {"action": "can_read",    "resource": "Task Instances"},
+      {"action": "can_create",  "resource": "Task Instances"},
+      {"action": "can_edit",    "resource": "Task Instances"},
+      {"action": "can_read",    "resource": "Task Logs"},
+      {"action": "can_read",    "resource": "XComs"},
+      {"action": "can_read",    "resource": "Website"}
+    ],
+    "FinanceTreasury": [
+      {"action": "can_read",    "resource": "DAGs"},
+      {"action": "can_edit",    "resource": "DAGs"},
+      {"action": "menu_access", "resource": "DAGs"},
+      {"action": "can_read",    "resource": "DAG Runs"},
+      {"action": "can_create",  "resource": "DAG Runs"},
+      {"action": "can_edit",    "resource": "DAG Runs"},
+      {"action": "can_read",    "resource": "Task Instances"},
+      {"action": "can_edit",    "resource": "Task Instances"},
+      {"action": "can_read",    "resource": "Task Logs"},
+      {"action": "can_read",    "resource": "Website"}
+    ]
+  }
+
 x-airflow-common:
   &airflow-common
   # image: ${AIRFLOW_IMAGE_NAME:-apache/airflow:3.4.0}
@@ -8,6 +65,7 @@ x-airflow-common:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: CeleryExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__FAB__CUSTOM_ROLES: *fab-custom-roles
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:airflow@postgres/airflow
     AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:airflow@postgres/airflow
     AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
