@@ -375,6 +375,20 @@ services:
       timeout: 5s
       retries: 5
 
+  vault-bootstrap:
+    image: hashicorp/vault:1.18
+    depends_on:
+      vault:
+        condition: service_healthy
+    environment:
+      VAULT_ADDR: "http://vault:8200"
+      VAULT_TOKEN: "${VAULT_DEV_ROOT_TOKEN_ID:?Vault root token required}"
+    entrypoint: ["/bin/sh", "/bootstrap.sh"]
+    volumes:
+      - ./vault/bootstrap.sh:/bootstrap.sh:ro
+      - ./vault/policies:/policies:ro
+    restart: "no"
+
 volumes:
   postgres-db-volume:
   warehouse-db-volume:
