@@ -2,3 +2,4 @@ pandas
 requests
 apache-airflow-providers-postgres
 apache-airflow-providers-fab
+apache-airflow-providers-hashicorp
