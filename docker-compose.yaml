@@ -75,6 +75,7 @@ x-airflow-common:
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: 'http://airflow-apiserver:8080/execution/'
     AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW__API_AUTH__JWT_SECRET:? set AIRFLOW__API_AUTH__JWT_SECRET in .env}
     AIRFLOW__API_AUTH__JWT_ISSUER: ${AIRFLOW__API_AUTH__JWT_ISSUER:-airflow}
+    AIRFLOW__API__SECRET_KEY: ${AIRFLOW__API__SECRET_KEY:?session secret key required}
     AIRFLOW__SECRETS__BACKEND: airflow.providers.hashicorp.secrets.vault.VaultBackend
     AIRFLOW__SECRETS__BACKEND_KWARGS: '{"url":"http://vault:8200","mount_point":"airflow","kv_engine_version":2,"connections_path":"connections","variables_path":"variables","config_path":null,"token":"${VAULT_DEV_ROOT_TOKEN_ID}"}'
 
