@@ -35,3 +35,8 @@ variable "private_data_subnet_cidrs" {
   type        = string
   default     = ["10.0.20.0/24", "10.0.21.0/24"]
 }
+
+variable "alb_ingress_cidr" {
+  description = "CIDR allowed to reach the ALB on 443."
+  type        = string
+}
