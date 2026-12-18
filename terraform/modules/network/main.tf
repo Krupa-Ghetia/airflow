@@ -208,6 +208,19 @@ resource "aws_vpc_security_group_egress_rule" "airflow_to_vpce" {
   }
 }
 
+resource "aws_vpc_security_group_egress_rule" "airflow_to_s3" {
+  security_group_id = aws_security_group.airflow.id
+  description       = "HTTPS to S3 (gateway endpoint) for ECR image layers."
+  prefix_list_id    = aws_vpc_endpoint.s3.prefix_list_id
+  from_port         = 443
+  to_port           = 443
+  ip_protocal       = "tcp"
+
+  tags = {
+    Name = "${var.project}-{var.environment}-airflow-to-s3"
+  }
+}
+
 resource "aws_vpc_security_group_ingress_rule" "rds_from_airflow" {
   security_group_id            = aws_security_group.rds.id
   description                  = "RDS from Airflow box only."
@@ -231,5 +244,45 @@ resource "aws_vpc_security_group_ingress_rule" "vpce_from_airflow" {
 
   tags = {
     Name = "${var.project}-${var.environment}-vpce-from-airflow"
+  }
+}
+
+data "aws_region" "current" {}
+
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.main.id
+  service_name      = "com.amazonaws.${data.aws_region.current.region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.private_app.id]
+
+  tags = {
+    Name = "${var.project}-${var.environment}-s3-gw"
+  }
+}
+
+locals {
+  interface_endpoints = [
+    "ecr.api",
+    "ecr.dkr",
+    "secretsmanager",
+    "logs",
+    "ssm",
+    "ssmmessages",
+    "ec2messages",
+  ]
+}
+
+resource "aws_vpc_endpoint" "interface" {
+  for_each = toset(local.interface_endpoints)
+
+  vpc_id              = aws_vpc.main.id
+  service_name        = "com.amazonaws.${data.aws_region.current.region}.${each.key}"
+  vpc_endpoint_type   = "Interface"
+  subnet_ids          = aws_subnet.private_app[*].id
+  security_group_ids  = [aws_security_group.vpce.id]
+  private_dns_enabled = true
+
+  tags = {
+    Name = "${var.project}-${var.environment}-${each.key}-vpce"
   }
 }
