@@ -18,3 +18,20 @@ variable "postgres_family" {
   type        = string
   default     = "postgres16"
 }
+
+variable "rds_sg_id" {
+  description = "ID of the rds security group (admits 5432 from airflow-sg only). Passed from module.network.rds_sg_id."
+  type        = string
+}
+
+variable "master_username" {
+  description = "Master (admin) username for the RDS instance — owns the airflow metadata DB and creates the scoped airflow_app role via bootstrap."
+  type        = string
+  default     = "quevarx_admin"
+}
+
+variable "master_password" {
+  description = "Master password for the RDS instance. Injected at apply-time, never committed. On AWS this comes from Secrets Manager via the secrets module."
+  type        = string
+  sensitive   = true
+}
