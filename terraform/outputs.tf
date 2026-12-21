@@ -4,7 +4,7 @@ output "vpc_id" {
 }
 
 output "public_subnet_ids" {
-  description = "IDs of the public subnets (one per AZ)."
+  description = "IDs of the public subnets."
   value       = module.network.public_subnet_ids
 }
 
@@ -38,3 +38,32 @@ output "vpce_sg_id" {
   value       = module.network.vpce_sg_id
 }
 
+output "db_endpoint" {
+  description = "RDS connection endpoint in host:port format."
+  value       = aws_db_instance.main.endpoint
+}
+
+output "db_address" {
+  description = "RDS hostname only (no port) — the DNS name of the instance."
+  value       = aws_db_instance.main.address
+}
+
+output "db_port" {
+  description = "RDS port (5432)."
+  value       = aws_db_instance.main.port
+}
+
+output "db_name" {
+  description = "The initial (metadata) database name — airflow."
+  value       = aws_db_instance.main.db_name
+}
+
+output "app_username" {
+  description = "RDS airflow username."
+  value       = var.app_username
+}
+
+output "db_instance_arn" {
+  description = "ARN of the RDS instance."
+  value       = aws_db_instance.main.arn
+}

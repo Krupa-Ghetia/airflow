@@ -23,13 +23,31 @@ variable "vpc_cidr" {
 }
 
 variable "azs" {
-  description = "Availability Zones for subnets. Two minimum — RDS subnet groups require >= 2 AZs."
+  description = "Availability Zones for subnets."
   type        = list(string)
   default     = ["ap-south-1a", "ap-south-1b"]
 }
 
 variable "alb_ingress_cidr" {
-  description = "CIDR allowed to hit the ALB on 443. Your-IP/32 for a locked-down box, 0.0.0.0/0 for open."
+  description = "CIDR allowed to hit the ALB on 443."
   type        = string
   default     = "0.0.0.0/0"
+}
+
+variable "master_password" {
+  description = "RDS master password."
+  type        = string
+  sensitive   = true
+}
+
+variable "master_username" {
+  description = "RDS master username."
+  type        = string
+  default     = "quevarx_admin"
+}
+
+variable "app_username" {
+  description = "Airflow scoped username."
+  type        = string
+  default     = "airflow_app"
 }
