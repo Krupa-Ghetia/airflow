@@ -34,6 +34,6 @@ output "rds_sg_id" {
 }
 
 output "vpce_sg_id" {
-  description = "vpce-sg id (already wired to the interface endpoints)."
+  description = "vpce-sg id (wired to the interface endpoints)."
   value       = aws_security_group.vpce.id
 }

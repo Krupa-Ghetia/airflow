@@ -25,7 +25,7 @@ variable "public_subnet_cidrs" {
 }
 
 variable "private_app_subnet_cidrs" {
-  description = "Private-app subnet CIDRs, one per AZ (the Airflow EC2 box)."
+  description = "Private-app subnet CIDRs, one per AZ (Airflow EC2 box)."
   type        = string
   default     = ["10.0.10.0/24", "10.0.11.0/24"]
 }

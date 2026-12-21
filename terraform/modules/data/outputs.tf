@@ -1,5 +1,5 @@
 output "db_endpoint" {
-  description = "RDS connection endpoint in host:port form (e.g. for building a DB URL)."
+  description = "RDS connection endpoint in host:port format."
   value       = aws_db_instance.main.endpoint
 }
 
@@ -19,16 +19,16 @@ output "db_name" {
 }
 
 output "master_username" {
-  description = "RDS master username — used by the bootstrap to create the app role."
+  description = "RDS master username."
   value       = aws_db_instance.main.username
 }
 
 output "app_username" {
-  description = "Scoped app-role login name — for compute's bootstrap call + Airflow connection string."
+  description = "RDS airflow username."
   value       = var.app_username
 }
 
 output "db_instance_arn" {
-  description = "ARN of the RDS instance (for IAM policy scoping in the secrets module)."
+  description = "ARN of the RDS instance."
   value       = aws_db_instance.main.arn
 }

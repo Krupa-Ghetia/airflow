@@ -1,15 +1,15 @@
 variable "project" {
-  description = "Project name, used in resource names (passed from root)."
+  description = "Project name."
   type        = string
 }
 
 variable "environment" {
-  description = "Deployment environment, used in resource names (passed from root)."
+  description = "Deployment environment."
   type        = string
 }
 
 variable "private_data_subnet_ids" {
-  description = "IDs of the private-data subnets (≥2 AZs) the RDS subnet group spans. Passed from module.network.private_data_subnet_ids."
+  description = "IDs of the private-data subnets the RDS subnet group spans."
   type        = list(string)
 }
 
@@ -20,24 +20,24 @@ variable "postgres_family" {
 }
 
 variable "rds_sg_id" {
-  description = "ID of the rds security group (admits 5432 from airflow-sg only). Passed from module.network.rds_sg_id."
+  description = "ID of the rds security group (admits 5432 from airflow-sg only)."
   type        = string
 }
 
 variable "master_username" {
-  description = "Master (admin) username for the RDS instance — owns the airflow metadata DB and creates the scoped airflow_app role via bootstrap."
+  description = "Master username for the RDS instance."
   type        = string
   default     = "quevarx_admin"
 }
 
 variable "master_password" {
-  description = "Master password for the RDS instance. Injected at apply-time, never committed. On AWS this comes from Secrets Manager via the secrets module."
+  description = "Master password for the RDS instance."
   type        = string
   sensitive   = true
 }
 
 variable "app_username" {
-  description = "Login name for the scoped (non-master) role Airflow connects as. Referenced by bootstrap.sql and the compute module's Airflow connection string."
+  description = "Airflow username for the RDS instance."
   type        = string
   default     = "airflow_app"
 }
