@@ -35,3 +35,9 @@ variable "master_password" {
   type        = string
   sensitive   = true
 }
+
+variable "app_username" {
+  description = "Login name for the scoped (non-master) role Airflow connects as. Referenced by bootstrap.sql and the compute module's Airflow connection string."
+  type        = string
+  default     = "airflow_app"
+}
