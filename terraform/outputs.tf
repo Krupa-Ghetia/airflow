@@ -67,3 +67,13 @@ output "db_instance_arn" {
   description = "ARN of the RDS instance."
   value       = aws_db_instance.main.arn
 }
+
+output "secrets_access_role_name" {
+  description = "EC2 IAM role name — compute attaches it as the instance profile's role."
+  value       = module.secrets.secrets_access_role_name
+}
+
+output "secrets_access_role_arn" {
+  description = "EC2 IAM role ARN."
+  value       = module.secrets.secrets_access_role_arn
+}

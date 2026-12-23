@@ -21,3 +21,10 @@ module "data" {
   master_password = var.master_password
   app_username    = var.app_username
 }
+
+module "secrets" {
+  source = "./modules/secrets"
+
+  project     = var.project
+  environment = var.environment
+}
